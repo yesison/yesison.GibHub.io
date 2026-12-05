@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Multimedia Interactivo WebGL</title>
+
+   <style>
+    .carrusel{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+.carrusel img{
+    width:800px;
+    max-width:100%;
+    border-radius:12px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.3);
+}
+
+.carrusel button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    font-size:30px;
+    padding:15px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.carrusel button:hover{
+    background:#1d4ed8;
+}
+body{
+  
+  
+    margin:0;
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+    color:#333;
+
+}
+.banner img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+     
+}
+
+
+header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+nav{
+    background:#2563eb;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+}
+
+section{
+    background:white;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.nav-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-button::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        45deg,
+        #00d4ff,
+        #5cd6ff,
+        #00d4ff
+    );
+
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+.nav-button:hover::before {
+    opacity: 1;
+}
+.opcion-recorrido {
+    display: inline-block;
+
+    padding: 12px 20px;
+    margin: 10px;
+
+    background: rgba(16, 40, 64, 0.85);
+
+    border: 2px solid #00d4ff;
+    border-radius: 10px;
+
+    color: white;
+    text-decoration: none;
+
+    font-weight: 600;
+    font-size: 18px;
+
+    transition: all 0.3s ease;
+}
+.opcion-recorrido:hover {
+    background: #00d4ff;
+    color: #102840;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 15px rgba(0,212,255,0.7);
+}
+.opcion-recorrido {
+    border: 3px solid red !important;
+    background: yellow !important;
+    color: black !important;
+}
+.btn-jugar{
+    display:inline-block;
+    padding:15px 30px;
+    background:#fa5c5c;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.btn-jugar:hover{
+    background:#ff3b3b;
+    box-shadow:0 0 15px rgba(250,92,92,0.6);
+}
+<div style="text-align:center; margin:20px 0;">
+    <a
+        href="https://yessison.itch.io/prototipoptimisado2"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-jugar-itch">
+
+        🎮 Jugar Ahora en Itch.io
+
+    </a>
+</div>
+.btn-jugar-itch{
+    display:inline-block;
+    padding:15px 30px;
+    background:#FA5C5C;
+    color:white;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:bold;
+    border-radius:12px;
+    transition:all 0.3s ease;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn-jugar-itch:hover{
+    background:#ff3b3b;
+    transform:translateY(-3px);
+    box-shadow:0 0 15px rgba(250,92,92,0.8);
+}
+.sinopsis-destacada{
+    width:50%;
+    min-width:320px;
+
+    background:rgba(16,40,64,0.9);
+
+    border-left:5px solid #00d4ff;
+    border-radius:12px;
+
+    padding:20px;
+
+    color:white;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+
+    margin:20px auto;
+}
+
+.sinopsis-destacada h3{
+    margin-top:0;
+    color:#00d4ff;
+}
+
+.sinopsis-destacada p{
+    line-height:1.6;
+    text-align:justify;
+}
+.reel-flujo{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+
+    border-radius:15px;
+    overflow:hidden;
+
+    border:3px solid #00d4ff;
+
+    box-shadow:0 0 20px rgba(0,212,255,0.4);
+}
+
+.reel-flujo img{
+    width:100%;
+    display:block;
+}
+
+</style>
+</head>
+
+<body>
+        <section class="banner">
+    <img src="img/portada.png" >
+    <section id="nombre">
+
+<h2>🎮 El Niño Azul</h2>
+
+<p>
+<div class="sinopsis-destacada">
+    <h3>📖 Sinopsis</h3>
+
+    <p>
+        El niño azul, con su traje protector, se encuentra con un oráculo luego
+        de haber experimentado una situación de acoso escolar en su colegio.
+        El oráculo, como si lo supiera todo, le explica que lo ocurrido es
+        pasajero y dejará de afectarle más adelante.
+
+        Le muestra un reloj que no funciona, símbolo de un tiempo detenido por
+        las emociones negativas. Santiago continúa su camino en silencio hasta
+        encontrar un tronco seco y sin vida, donde será testigo de una realidad
+        indeseable, pero reversible.
+    </p>
+</div>
+
+</p>
+
+</section>
+
+    <header>
+        <h1>Proyecto Multimedia Interactivo</h1>
+        <p>Fase 5: Finalización, optimización y publicación mediante tecnología WebGL</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#proyecto">Proyecto</a>
+        <a href="#desarrollo">Desarrollo</a>
+        <a href="#optimizacion">Optimización</a>
+        <a href="#publicacion">Publicación</a>
+      <a href="#demo">🎮 Jugar</a>
+            <a href="#inicio">Inicio</a>
+    <a href="#problematica">Problemática</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#publico">Público</a>
+    <a href="#desarrollo">Desarrollo</a>
+    <a href="#libro">Libro de Producción</a>
+    <a href="#graficas">Piezas Gráficas</a>
+    <a href="#sistema">Sistema Interactivo</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#creditos">Créditos</a>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Bienvenido</h2>
+            <p>
+                Este sitio web presenta el proceso de desarrollo,
+                optimización y publicación de un proyecto multimedia
+                interactivo desarrollado en Unity y exportado a WebGL.
+            </p>
+        </section>
+
+        <section id="proyecto">
+            <h2>Proyecto</h2>
+            <h2>Galería del Proyecto</h2>
+
+    <div class="carrusel">
+
+        <button onclick="anterior()">❮</button>
+
+        <img id="slider" src="img/imagen1.png" alt="Galería del videojuego">
+
+        <button onclick="siguiente()">❯</button>
+  
+</section>
+
+<section id="problematica">Problemática</a>
+
+<a href="#Problematica">Problemática</a>
+<section id="problematica">
+    <h2>⚠️ Problematica Abordada</h2>
+    <p>
+        Muchas temáticas educativas y sociales suelen presentarse mediante
+        formatos tradicionales que limitan la participación del usuario.
+        Esto puede generar menor interés y dificultar la apropiación de los
+        contenidos por parte del público objetivo.
+    </p>
+</section>
+<a href="#objetivos">Objetivos</a>
+<section id="objetivos">
+
+<h2>🎯 Objetivos</h2>
+
+<h3>Objetivo General</h3>
+
+<p>
+Desarrollar una experiencia multimedia interactiva mediante Unity y WebGL
+que permita la exploración de contenidos digitales a través de la interacción
+del usuario.
+</p>
+
+<h3>Objetivos Específicos</h3>
+
+<ul>
+<li>Diseñar una experiencia intuitiva.</li>
+<li>Implementar mecanismos de interacción.</li>
+<li>Integrar recursos multimedia.</li>
+<li>Optimizar el rendimiento para WebGL.</li>
+<li>Publicar el proyecto en la web.</li>
+</ul>
+
+</section>
+<a href="#publico">Público</a>
+<section id="publico">
+
+<h2>👥 Público Objetivo</h2>
+
+<p>
+El proyecto está dirigido principalmente a estudiantes, docentes y usuarios
+interesados en experiencias multimedia interactivas, entornos virtuales y
+recursos educativos digitales.En edades entr los 16 a 25 años.
+</p>
+
+</section>
+ <a href="#libro">Libro de Producción</a>
+<section id="libro">
+
+<h2>📘 Libro de Producción</h2>
+
+<p>
+La documentación completa del proceso de preproducción, producción y
+postproducción puede consultarse en el siguiente enlace.
+</p>
+
+ <a class="btn-jugar"
+       href="https://canva.link/pewtycx5xr9yxsb "
+       target="_blank">
+
+       📖 Consultar Libro de Producción en Canva
+
+
+    </a>
+    <section id="Diagrama">
+    <h2>Diagrama de flujo del proyecto</h2>
+     <div class="reel-flujo">
+
+        
+        <img
+            id="imagenFlujo"
+            src="img/1.png"
+            alt="Diagrama de flujo"     
+            
+   </div>
+    
+
+
+</section>
+
+    <iframe
+        src="DemoWebGL/index.html"
+        width="100%"
+        height="700">
+    </iframe>
+</section>
+
+
+</section>
+
+ <a href="#graficas">Piezas Gráficas</a>
+<section id="graficas">
+
+<h2>🖼️ Piezas Gráficas Relevantes</h2>
+
+
+<p>
+A continuación se presentan algunas capturas representativas del desarrollo
+y la experiencia interactiva del proyecto.
+</p>
+
+
+</section>
+<a href="#sistema">Sistema Interactivo</a>
+<section id="sistema">
+
+<h2>⚙️ Sistema Interactivo</h2>
+
+<p>
+El sistema interactivo se basa en la exploración de escenarios mediante un
+controlador en tercera persona. El usuario puede desplazarse libremente e
+interactuar con distintos elementos que activan contenido multimedia y eventos
+informativos.
+</p>
+
+<h3>Flujo de interacción</h3>
+
+<p>
+
+Usuario<br>
+⬇<br>
+Movimiento del personaje<br>
+⬇<br>
+Detección de proximidad<br>
+⬇<br>
+Activación de cápsulas<br>
+⬇<br>
+Reproducción de contenido multimedia
+
+</p>
+
+</section>
+<a href="#sistema">Sistema Interactivo</a>
+<a href="#demo">🎮 Jugar</a>
+    <a
+        href="https://yessison.itch.io/prototipoptimisado2"
+        target="_blank"
+        class="btn-jugar">
+        🎮 Jugar en Itch.io
+    </a>
+
+<section id="recursos">
+    <a href="#recursos">Recursos</a>
+
+<h2>🛠 Recursos Utilizados</h2>
+
+<ul>
+<li>Unity Engine</li>
+<li>C#</li>
+<li>Visual Studio Code</li>
+<li>HTML5</li>
+<li>CSS3</li>
+<li>JavaScript</li>
+<li>WebGL</li>
+<li>Recursos gráficos propios</li>
+<li>Contenido audiovisual integrado</li>
+</ul>
+
+</section>
+ <a href="#creditos">Créditos</a>
+<section id="creditos">
+
+<h2>🎓 Créditos y Referencias</h2>
+
+<p>
+Desarrollado por:
+</p>
+
+<ul>
+<li>Yesid Romero Hernández</li>
+<li>UNAD-ECBTI</li>
+<li>Ingeniería Multimedia</li>
+</ul>
+
+<h3>Referencias</h3>
+
+<ul>
+<li>Documentación oficial de Unity.</li>
+<li>Documentación WebGL.</li>
+<li>Material académico utilizado durante el desarrollo.</li>
+</ul>
+
+</section>
+
+
+
+        <section id="desarrollo">
+            <h2>Desarrollo</h2>
+  
+    <p>
+        Aquí se documentan las etapas de diseño, implementación, validación y
+        optimización del proyecto multimedia interactivo.
+    </p>
+
+    <a class="btn-jugar"
+       href="docs/ProyectoFinal.pdf"
+       target="_blank">
+
+       📄 Consultar Documento de Desarrollo
+
+    </a>
+
+</section>
+            <section id="libro">
+         </section>
+
+    <h2>📘 Libro de Producción</h2>
+
+    <p>
+        Consulte el libro de producción completo donde se documentan las fases
+        de preproducción, producción y postproducción del proyecto multimedia interactivo.
+    </p>
+
+
+</section>
+        </section>
+
+
+        <section id="optimizacion">
+            <h2>Optimización WebGL</h2>
+            <p>Se describen las mejoras de rendimiento aplicadas.</p>
+        </section>
+
+        <section id="publicacion">
+            <h2>Publicación</h2>
+            <p>Proceso de despliegue en WebGL e Itch.io.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Yesid Romero Hernández  | Ingeniería Multimedia</p>
+    </footer>
+    <script>
+
+
+let indice = 0;
+
+function siguiente(){
+
+    indice++;
+
+    if(indice >= imagenes.length){
+        indice = 0;
+    }
+
+    document.getElementById("slider").src = imagenes[indice];
+}
+
+function anterior(){
+
+    indice--;
+
+    if(indice < 0){
+        indice = imagenes.length - 1;
+    }
+
+    document.getElementById("ImagenFlujo").src = imagenes[indice];
+}
+
+
+
+
+setInterval(siguiente, 4000);
+const imagenes = [
+    "cronograma1.png",
+    "cronograma2.png",
+    "diagrama.png",
+    "diagrama2.png"
+];
+
+
+
+function siguiente() {
+
+    indice++;
+
+    if (indice >= imagenes.length) {
+        indice = 0;
+    }
+
+    document.getElementById("imagenFlujo").src =
+        imagenes[indice];
+}
+
+setInterval(siguiente, 4000);
+
+
+</script>
+
+</body>
+</html>
